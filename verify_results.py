@@ -2247,10 +2247,22 @@ if _os.path.exists(_rm):
     cond('README', 'quotes the pooled temporal coverage',
          f"{tmp['pooled']['conformal_coverage_adaptive']:.3f}" in _r, '')
 
-# manuscript-side checks: only runnable where the .tex lives
+# Manuscript-side checks: only runnable where the .tex lives. They read the npjDD article,
+# which is the SUPERSEDED npj Drug Discovery / Journal of Cheminformatics submission and not the
+# live paper. Every venue-specific guard below is pinned to that document and is correct for it:
+# the ten-keyword list, the word caps, and the _ZEN_DOI/_ZEN_TAG pairing, which names the v1.8
+# archive that document actually cites. The live manuscript has its own caps, its own seven
+# keywords and its own archive tag, and uses no numbers.tex, so pointing these guards at it is a
+# rewrite rather than a path change. Until that happens, the total printed with the manuscript
+# present must not be read as validation of the live paper. Say so in the output rather than
+# leave it to be inferred: a passing count beside a stale target is how a stale claim survives.
 _tex = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'WritePaper',
                      'theranostics', 'JournalPapers_npjDD', 'npjDD_Reliability.tex')
+_MANUSCRIPT_IS_SUPERSEDED = False
 if _os.path.exists(_tex) and _os.path.exists(NUM):
+    _MANUSCRIPT_IS_SUPERSEDED = True
+    print('note [manuscript] text guards read JournalPapers_npjDD/npjDD_Reliability.tex,')
+    print('                 the SUPERSEDED submission, not the live manuscript.')
     _s = open(_tex, encoding='utf-8').read()
     _ab = _re.search(r'\\abstract\{(.*?)\}\s*\n\n', _s, _re.S).group(1)
     _t = _re.sub(r'\\(\w+)\{\}', lambda m: mac.get(m.group(1), m.group(1)), _ab)
@@ -2719,4 +2731,9 @@ if FAILED:
         print('  -', f)
     sys.exit(1)
 print(f'All {CHECKED} numeric claims verified against the frozen outputs.')
+if _MANUSCRIPT_IS_SUPERSEDED:
+    print()
+    print('NOTE: this total includes manuscript-text guards read from the SUPERSEDED npjDD')
+    print('      submission, so it does NOT validate the live manuscript. Quote the')
+    print('      clean-clone total, which runs no manuscript guards, for the archive.')
 

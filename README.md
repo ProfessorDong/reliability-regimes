@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24378988.svg)](https://doi.org/10.5281/zenodo.24378988)
 
-Archived at release `v1.10-commschem-submission`: [10.5281/zenodo.24378988](https://doi.org/10.5281/zenodo.24378988). Cite that DOI rather than the repository URL, which is mutable. [10.5281/zenodo.21864875](https://doi.org/10.5281/zenodo.21864875) resolves to all versions.
+Archived at release `v1.10`: [10.5281/zenodo.24378988](https://doi.org/10.5281/zenodo.24378988). Cite that DOI rather than the repository URL, which is mutable. [10.5281/zenodo.21864875](https://doi.org/10.5281/zenodo.21864875) resolves to all versions.
+
+`v1.10` and `v1.10-commschem-submission` are two names for the same commit and the same archive; the GitHub release carries the longer name, and the manuscript cites the shorter one so that it does not name a journal. There is one archive and one DOI.
 
 Code, curated data, and frozen outputs for a study of how far a bioactivity prediction can be
 assessed from two chemical reference sets: a compound's distance to the starting leads of a
@@ -17,7 +19,9 @@ Author: **Liang Dong**.
 
 Every number in the manuscript and its Supplementary Information is produced by a frozen
 analysis script run against a frozen output file, and is re-checked by `verify_results.py`
-(360 assertions from a clean clone; 742 when the manuscript's `numbers.tex` is also present).
+(360 assertions from a clean clone, which is the figure to quote; 756 when the superseded npjDD
+manuscript and its `numbers.tex` are also present, a larger total that includes text guards
+pinned to that earlier document and so does not speak to the current paper).
 Those assertions cover semantics as well as values: which target a stated exception refers to,
 the sign of each effect, how many targets satisfy a claim, and the abstract word count, because
 a number can match its source file while the sentence around it names the wrong target. The
