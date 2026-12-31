@@ -44,8 +44,8 @@ leads but close to the wider training set retain low error.
 **Regime 2, under temporal shift.** Four of the five targets were re-curated from ChEMBL with
 publication years. Each compound is dated by its *first* disclosure, not the median year of its
 records, so no evaluation compound carries a pre-cutoff record. Training on compounds first
-published before 2015 and testing on the 6,928 first published later, error rises from 0.71 to
-1.07 pActivity, an increase of 50% over a size-matched random control drawn from the same pool, and
+published before 2015 and testing on the 6,928 first published later, error rises from 0.72 to
+1.07 pActivity, an increase of 49% over a size-matched random control drawn from the same pool, and
 on every target the temporal value exceeds all 1,000 size-matched control replicates (one-sided Monte Carlo P = 0.001). Conformal
 coverage falls to 0.842 (95% interval [0.833, 0.850]), below both the control and the nominal
 0.900.
@@ -155,7 +155,7 @@ data they select; rendered figures are not tracked here, as elsewhere in this re
 ## Repository layout
 
 ```
-data/                     curated per-target activity data (SMILES, pIC50) + featurizers
+data/                     curated per-target activity data (SMILES, pActivity) + featurizers
   scd1_binding.csv                         762 compounds  (active threshold 7.0)
   fatty_acid_desaturase_bioactivity.csv  1,187            (active threshold 6.5)
   nk1r_combined.csv                      3,056            (active threshold 7.0)
@@ -203,7 +203,7 @@ run_moe_predictor.py      graph batching used by the latent-surrogate ablation
 ## Data
 
 The per-target datasets are curated from ChEMBL and the primary literature under a uniform
-pipeline. Activities are pooled to pIC50; replicate ChEMBL measurements are aggregated to one
+pipeline. Activities are pooled to pActivity; replicate ChEMBL measurements are aggregated to one
 value per canonical structure before thresholding, while the SCD-1 literature-curated binding
 set retains a small number of replicate records. FADS aggregates FADS1 and FADS2 desaturase
 activity drawn mostly from a curated literature panel, so its activity function is the most
