@@ -45,7 +45,7 @@ leads but close to the wider training set retain low error.
 publication years. Each compound is dated by its *first* disclosure, not the median year of its
 records, so no evaluation compound carries a pre-cutoff record. Training on compounds first
 published before 2015 and testing on the 6,928 first published later, error rises from 0.72 to
-1.07 pActivity, an increase of 49% over a size-matched random control drawn from the same pool, and
+1.07 pActivity, an increase of 50% over a size-matched random control drawn from the same pool, and
 on every target the temporal value exceeds all 1,000 size-matched control replicates (one-sided Monte Carlo P = 0.001). Conformal
 coverage falls to 0.842 (95% interval [0.833, 0.850]), below both the control and the nominal
 0.900.
