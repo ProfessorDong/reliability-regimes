@@ -1,4 +1,4 @@
-# Bioactivity prediction error for compounds unlike their starting leads but close to measured analogs
+# Training Analogs and Bioactivity Prediction Error for Compounds Dissimilar to Reference Actives
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24378988.svg)](https://doi.org/10.5281/zenodo.24378988)
 
@@ -8,7 +8,7 @@ Archived at release `v1.10`: [10.5281/zenodo.24378988](https://doi.org/10.5281/z
 
 Code, curated data, and frozen outputs for a study of how far a bioactivity prediction can be
 assessed from two chemical reference sets: a compound's distance to the starting leads of a
-search, and its distance to the rest of the model's training data. The initial panel is five
+search, and its distance to all the compounds the model was fitted to. The initial panel is five
 targets relevant to therapy and molecular imaging, **SCD-1** and **FADS**
 (endoplasmic-reticulum membrane lipid desaturases) and **NK1R**, **DRD2**, **DRD3** (class A
 G-protein-coupled receptors). A validation panel adds **11 further targets** spanning five
@@ -45,9 +45,9 @@ leads but close to the wider training set retain low error.
 publication years. Each compound is dated by its *first* disclosure, not the median year of its
 records, so no evaluation compound carries a pre-cutoff record. Training on compounds first
 published before 2015 and testing on the 6,928 first published later, error rises from 0.71 to
-1.07 pIC50, an increase of 50% over a size-matched random control drawn from the same pool, and
-on every target the temporal value exceeds the largest of 20 control replicates. Conformal
-coverage falls to 0.842 (95% interval [0.829, 0.846]), below both the control and the nominal
+1.07 pActivity, an increase of 50% over a size-matched random control drawn from the same pool, and
+on every target the temporal value exceeds all 1,000 size-matched control replicates (one-sided Monte Carlo P = 0.001). Conformal
+coverage falls to 0.842 (95% interval [0.833, 0.850]), below both the control and the nominal
 0.900.
 
 The error ranking degrades unevenly rather than uniformly, which a pooled figure hides: pooled
